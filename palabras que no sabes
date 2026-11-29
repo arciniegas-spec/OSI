@@ -1,0 +1,57 @@
+
+meme_dict = {
+    "67": "Meme hiper mega ultra quemado que se hizo popular en 2025. Es utilizado por algunas personas como una broma, aunque muchos usuarios de internet ya estan cansados de verlo.",
+    
+    "XD": "Es una expresion que representa una cara riendose. Se utiliza cuando algo es muy gracioso o cuando queremos responder a un chiste.",
+    
+    "CRINGE": "Se utiliza para describir algo que causa verguenza ajena, incomodidad o una sensacion de pena al verlo.",
+    
+    "LOL": "Significa Laughing Out Loud. Se utiliza para expresar que algo nos causa mucha risa.",
+    
+    "RANDOM": "Se refiere a algo inesperado, aleatorio o que no tiene relacion con lo que se estaba hablando.",
+    
+    "POV": "Significa Point Of View, que en español quiere decir punto de vista. Se utiliza en videos para representar una situacion desde cierta perspectiva.",
+    
+    "NPC": "Es un termino de videojuegos que significa personaje no jugable. En internet se usa para describir a alguien que parece actuar de manera automatica o repetitiva.",
+    
+    "GOAT": "Significa Greatest Of All Time, es decir, el mejor de todos los tiempos. Se utiliza para destacar a alguien que es excelente en algo.",
+    
+    "W": "Se utiliza para representar una victoria o algo positivo. Es una forma corta de decir Win.",
+    
+    "L": "Se utiliza para representar una derrota, un fracaso o algo negativo. Es una forma corta de decir Lose.",
+    
+    "BRO": "Es una forma informal de llamar a un amigo, compañero o persona cercana. Viene de la palabra brother.",
+    
+    "SKIBIDI": "Es una palabra popular en memes y videos de internet. Se utiliza principalmente como una expresion absurda o humoristica.",
+    
+    "SUS": "Es una abreviacion de suspicious, que significa sospechoso. Se utiliza cuando alguien hace algo extraño o parece ocultar algo.",
+    
+    "F": "Se utiliza para mostrar respeto o expresar tristeza cuando alguien pierde algo o pasa por una situacion desafortunada.",
+    
+    "SIGMA":"Se utiliza en memes para representar a una persona independiente, segura de si misma y que no necesita seguir a los demas."
+}
+
+print("===================================")
+print("       DICCIONARIO DE MEMES")
+print("===================================")
+print("Bienvenido a tu diccionario de internet.")
+print("Escribe una palabra para conocer su significado.")
+print("Escribe SALIR para cerrar el programa.")
+print("-----------------------------------")
+
+while True:
+    word = input("\nEscribe una palabra (EN MAYUSCULAS): ")
+    
+    if word == "SALIR":
+        print("Gracias por utilizar el diccionario.")
+        print("¡Hasta la proxima! 😎")
+        break
+    
+    elif word in meme_dict:
+        print("\nPalabra encontrada:")
+        print(word)
+        print("Significado:", meme_dict[word])
+    
+    else:
+        print("\nPalabra no encontrada 😶‍🌫️")
+        print("Intenta con otra palabra o revisa que este escrita correctamente.")
