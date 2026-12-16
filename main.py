@@ -1,37 +1,49 @@
-from settings import settings
 import discord
+from discord.ext import commands
+from settings import settings
 from bot_logic import *
 
 intents = discord.Intents.default()
 intents.message_content = True
 
-client = discord.Client(intents=intents)
+bot = commands.Bot(command_prefix='$', intents=intents)
 
 
-@client.event
+@bot.event
 async def on_ready():
-    print(f'We have logged in as {client.user}')
+    print(f'Bot conectado: {bot.user}')
 
 
-@client.event
-async def on_message(message):
-    if message.author == client.user:
-        return
-
-    if message.content.startswith('$hello'):
-        await message.channel.send('¡Hola! Soy un bot')
-
-    elif message.content.startswith('$smile'):
-        await message.channel.send(gen_emodji())
-
-    elif message.content.startswith('$coin'):
-        await message.channel.send(flip_coin())
-
-    elif message.content.startswith('$pass'):
-        await message.channel.send(gen_pass(10))
-
-    else:
-        await message.channel.send("No puedo procesar este comando, ¡lo siento!")
+@bot.command()
+async def hello(ctx):
+    await ctx.send('¡Hola! Soy un bot')
 
 
-client.run(settings["TOKEN"])
+@bot.command()
+async def smile(ctx):
+    await ctx.send(gen_emodji())
+
+
+@bot.command()
+async def coin(ctx):
+    await ctx.send(flip_coin())
+
+
+@bot.command()
+async def passw(ctx):
+    await ctx.send(gen_pass(10))
+
+
+@bot.command()
+async def help(ctx):
+    await ctx.send(
+        "**🤖 COMANDOS DEL BOT**\n"
+        "`$hello` - Saluda.\n"
+        "`$smile` - Envía un emoji aleatorio.\n"
+        "`$coin` - Lanza una moneda.\n"
+        "`$passw` - Genera una contraseña.\n"
+        "`$help` - Muestra todos los comandos."
+    )
+
+
+bot.run(settings["TOKEN"])
